@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il était une fois — Salon de coiffure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a1e;
+    --brass:#c9a227;
+    --wine:#7a2e2e;
+    --ivory:#f3ece2;
+    --blush:#e9d9cd;
+    --line: rgba(243,236,226,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass);color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.6rem clamp(1.5rem,5vw,4rem);
+    mix-blend-mode:difference;
+  }
+  .logo{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:500;}
+  .navlinks{display:flex; gap:2.2rem;}
+  .navlinks a{ font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; }
+  .navlinks a:hover{opacity:1;}
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* ---------- HERO with scissor-cut reveal ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 clamp(1.5rem,6vw,5rem);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(122,46,46,0.35), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 85%, rgba(201,162,39,0.14), transparent 60%);
+    z-index:0;
+  }
+  .hero-eyebrow{
+    z-index:2;
+    display:flex; align-items:center; gap:0.8rem;
+    color:var(--brass);
+    margin-bottom:1.6rem;
+    opacity:0;
+    animation: rise 0.9s 0.15s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .hero-eyebrow .dash{width:2.2rem; height:1px; background:var(--brass);}
+
+  .hero-title{
+    z-index:2;
+    font-size:clamp(3.2rem, 9vw, 8rem);
+    max-width:16ch;
+  }
+  .cut-line{
+    display:block;
+    position:relative;
+    overflow:hidden;
+  }
+  .cut-line span{
+    display:inline-block;
+    transform:translateY(105%);
+    animation: rise 0.95s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .cut-line:nth-child(1) span{animation-delay:0.05s;}
+  .cut-line:nth-child(2) span{animation-delay:0.18s; color:var(--brass); font-style:italic; font-weight:300;}
+  .cut-line:nth-child(3) span{animation-delay:0.30s;}
+
+  @keyframes rise{
+    to{ transform:translateY(0); opacity:1; }
+  }
+  .hero-eyebrow{ }
+
+  .scissor-rule{
+    z-index:2;
+    margin-top:2.6rem;
+    display:flex; align-items:center; gap:1rem;
+    max-width:640px;
+    opacity:0;
+    animation: rise 0.9s 0.6s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .scissor-rule .line{
+    flex:1; height:1px; background:var(--line);
+    position:relative;
+  }
+  .scissor-rule .line::after{
+    content:'✂';
+    position:absolute; right:-2px; top:50%; transform:translateY(-50%);
+    color:var(--brass); font-size:1rem;
+    animation: snip 3.2s ease-in-out infinite;
+  }
+  @keyframes snip{
+    0%,100%{ transform:translateY(-50%) rotate(0deg); }
+    50%{ transform:translateY(-50%) rotate(-18deg); }
+  }
+  .hero-sub{
+    z-index:2;
+    max-width:34ch;
+    font-size:1.02rem;
+    line-height:1.6;
+    color:var(--blush);
+    opacity:0;
+    animation: rise 0.9s 0.75s cubic-bezier(.16,1,.3,1) forwards;
+  }
+
+  .hero-cta{
+    z-index:2;
+    margin-top:2.6rem;
+    display:inline-flex;
+    align-self:flex-start;
+    opacity:0;
+    animation: rise 0.9s 0.9s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .btn{
+    font-family:'Space Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:1.05rem 2.1rem;
+    border:1px solid var(--brass);
+    color:var(--ivory);
+    position:relative;
+    transition:color 0.4s ease;
+  }
+  .btn::before{
+    content:'';
+    position:absolute; inset:0;
+    background:var(--brass);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.45s cubic-bezier(.65,0,.35,1);
+    z-index:-1;
+  }
+  .btn:hover{color:var(--ink);}
+  .btn:hover::before{transform:scaleX(1);}
+
+  .hero-scroll{
+    position:absolute; bottom:2.4rem; left:clamp(1.5rem,6vw,5rem);
+    font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--blush); opacity:0.6;
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .hero-scroll .stem{width:1px; height:2.6rem; background:linear-gradient(var(--brass), transparent);}
+
+  /* ---------- SECTION shared ---------- */
+  section{
+    position:relative;
+    padding:7rem clamp(1.5rem,6vw,5rem);
+  }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:2rem; margin-bottom:3.5rem; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1.6rem;
+  }
+  .section-head .num{color:var(--brass);}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);}
+  .section-head p{max-width:34ch; color:var(--blush); font-size:0.95rem; line-height:1.6;}
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- SERVICES ---------- */
+  .services-list{ border-top:1px solid var(--line); }
+  .service-row{
+    display:grid;
+    grid-template-columns: 4rem 1.4fr 2fr auto;
+    align-items:center;
+    gap:2rem;
+    padding:1.9rem 0;
+    border-bottom:1px solid var(--line);
+    transition:background 0.4s ease;
+  }
+  .service-row:hover{ background:rgba(243,236,226,0.03); }
+  .service-row .idx{color:var(--brass);}
+  .service-row h3{font-size:1.5rem; font-weight:500;}
+  .service-row .desc{color:var(--blush); font-size:0.9rem; line-height:1.6; max-width:44ch;}
+  .service-row .price{font-family:'Space Mono',monospace; font-size:1rem; color:var(--brass); white-space:nowrap; text-align:right;}
+  @media (max-width:760px){
+    .service-row{grid-template-columns:1fr; gap:0.6rem;}
+    .service-row .price{text-align:left;}
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1rem;
+  }
+  .gallery figure{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    background:linear-gradient(160deg,#2a2630,#1c1a1e);
+  }
+  .gallery figure:nth-child(2){ aspect-ratio:3/4; margin-top:2.4rem; }
+  .gallery figure:nth-child(4){ margin-top:-1rem; }
+  .gallery figure::before{
+    content:attr(data-label);
+    position:absolute; inset:auto 1.1rem 1.1rem auto;
+    font-family:'Space Mono',monospace; font-size:0.65rem; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--blush); opacity:0.7;
+  }
+  .gallery figure::after{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      linear-gradient(120deg, rgba(201,162,39,0.18), rgba(122,46,46,0.22)),
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 18px);
+  }
+  @media (max-width:900px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .gallery figure:nth-child(2), .gallery figure:nth-child(4){margin-top:0;}
+  }
+
+  /* ---------- TEAM / TESTIMONIALS ---------- */
+  .quote-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:4rem;
+  }
+  blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.4rem,2.4vw,2rem);
+    line-height:1.4;
+    border-left:2px solid var(--brass);
+    padding-left:2rem;
+  }
+  blockquote footer{
+    margin-top:1.6rem;
+    font-family:'Space Mono',monospace; font-style:normal;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--brass);
+  }
+  @media (max-width:800px){ .quote-wrap{grid-template-columns:1fr;} }
+
+  /* ---------- CONTACT / BOOKING ---------- */
+  .contact{
+    background:var(--ivory); color:var(--ink);
+    border-radius:2px;
+  }
+  .contact .section-head{border-color:rgba(28,26,30,0.15);}
+  .contact .section-head p{color:#5b5450;}
+  .contact-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem;
+  }
+  .info-block{margin-bottom:2rem;}
+  .info-block .mono{color:var(--wine);}
+  .info-block p, .info-block a{font-size:1.05rem; line-height:1.7;}
+  form{display:flex; flex-direction:column; gap:1.4rem;}
+  .field{display:flex; flex-direction:column; gap:0.5rem;}
+  label{font-family:'Space Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:#5b5450;}
+  input, textarea{
+    background:transparent;
+    border:none; border-bottom:1px solid rgba(28,26,30,0.3);
+    padding:0.7rem 0.2rem;
+    font-family:'Work Sans',sans-serif; font-size:1rem; color:var(--ink);
+    transition:border-color 0.3s ease;
+  }
+  input:focus, textarea:focus{ outline:none; border-color:var(--wine); }
+  textarea{resize:vertical; min-height:90px;}
+  .btn-dark{
+    align-self:flex-start;
+    font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:1.05rem 2.1rem; background:var(--ink); color:var(--ivory); border:1px solid var(--ink);
+    cursor:pointer; transition:background 0.3s ease, color 0.3s ease;
+  }
+  .btn-dark:hover{ background:var(--wine); border-color:var(--wine); }
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .walk-in-card{
+    background:rgba(122,46,46,0.04);
+    border:1px solid rgba(28,26,30,0.12);
+    padding:2rem;
+    align-self:start;
+  }
+
+  footer{
+    padding:3rem clamp(1.5rem,6vw,5rem);
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line);
+    font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--blush); opacity:0.6;
+    flex-wrap:wrap; gap:1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Il était une fois</div>
+  <div class="navlinks">
+    <a href="#prestations">Prestations</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact">Nous trouver</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow mono"><span class="dash"></span>Salon de coiffure — depuis 2014</p>
+  <h1 class="hero-title">
+    <span class="cut-line"><span>La coupe est</span></span>
+    <span class="cut-line"><span>une décision,</span></span>
+    <span class="cut-line"><span>pas un détail.</span></span>
+  </h1>
+  <div class="scissor-rule"><div class="line"></div></div>
+  <p class="hero-sub">Un salon à taille humaine, quatre fauteuils, une équipe qui prend le temps de comprendre votre visage avant de sortir les ciseaux.</p>
+  <a href="#contact" class="hero-cta btn">Nous trouver</a>
+  <div class="hero-scroll"><div class="stem"></div></div>
+</header>
+
+<section id="prestations">
+  <div class="section-head reveal">
+    <div>
+      <span class="mono num">01 — Prestations</span>
+      <h2>Ce que font nos mains</h2>
+    </div>
+    <p>Des soins pensés pour durer plus qu'une semaine — coupe, couleur, texture, barbe.</p>
+  </div>
+  <div class="services-list">
+    <div class="service-row reveal">
+      <span class="idx mono">01</span>
+      <h3>Coupe signature</h3>
+      <p class="desc">Diagnostic de matière et de visage, coupe sur-mesure, brushing structurant.</p>
+      <span class="price">55 €</span>
+    </div>
+    <div class="service-row reveal">
+      <span class="idx mono">02</span>
+      <h3>Coloration végétale</h3>
+      <p class="desc">Pigments sans ammoniaque, patine sur-mesure, soin réparateur inclus.</p>
+      <span class="price">dès 95 €</span>
+    </div>
+    <div class="service-row reveal">
+      <span class="idx mono">03</span>
+      <h3>Rituel barbe</h3>
+      <p class="desc">Taille au rasoir, serviette chaude, huile chauffante et baume fini.</p>
+      <span class="price">35 €</span>
+    </div>
+    <div class="service-row reveal">
+      <span class="idx mono">04</span>
+      <h3>Cérémonie mariée</h3>
+      <p class="desc">Essai coiffure, chignon du jour J, tenue longue durée garantie.</p>
+      <span class="price">sur devis</span>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="section-head reveal">
+    <div>
+      <span class="mono num">02 — Galerie</span>
+      <h2>Avant / après</h2>
+    </div>
+    <p>Un aperçu du studio et des coupes qui sortent de nos mains chaque semaine.</p>
+  </div>
+  <div class="gallery reveal">
+    <figure data-label="Studio"></figure>
+    <figure data-label="Coupe courte"></figure>
+    <figure data-label="Couleur"></figure>
+    <figure data-label="Barbe"></figure>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="section-head reveal">
+    <div>
+      <span class="mono num">03 — Avis</span>
+      <h2>Ce qu'on nous dit</h2>
+    </div>
+  </div>
+  <div class="quote-wrap">
+    <blockquote class="reveal">
+      « Première fois qu'on m'écoute vraiment avant de couper. Résultat : exactement ce que je voulais, sans avoir su le décrire. »
+      <footer>— Léa M., cliente depuis 2021</footer>
+    </blockquote>
+    <blockquote class="reveal">
+      « Le rituel barbe à lui seul vaut le déplacement. On en ressort différent. »
+      <footer>— Idris B., client depuis 2019</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-head reveal">
+    <div>
+      <span class="mono num">04 — Nous trouver</span>
+      <h2>Passez nous voir, sans rendez-vous</h2>
+    </div>
+    <p>Ouvert du mardi au samedi. Venez directement pendant nos horaires d'ouverture.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="info-block">
+        <p class="mono">Adresse</p>
+        <p>59 Av. de la Libération<br>54520 Laxou</p>
+      </div>
+      <div class="info-block">
+        <p class="mono">Téléphone</p>
+        <p><a href="tel:+33383272939">03 83 27 29 39</a></p>
+      </div>
+      <div class="info-block">
+        <p class="mono">Horaires</p>
+        <p>Lun · 14h – 19h<br>Mar – Ven · 9h – 19h<br>Samedi · 9h – 14h</p>
+      </div>
+    </div>
+    <div class="reveal walk-in-card">
+      <p class="mono" style="color:var(--wine); margin-bottom:1rem;">Sans rendez-vous</p>
+      <p style="font-size:1.1rem; line-height:1.7; margin-bottom:1.8rem;">Aucune réservation nécessaire — poussez la porte pendant nos horaires d'ouverture et notre équipe vous accueille. Pour une prestation spéciale (mariage, événement), un appel préalable est conseillé.</p>
+      <a href="tel:+33383272939" class="btn-dark" style="display:inline-block; text-align:center;">Nous appeler</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Il était une fois</span>
+  <span>Site conçu pour un salon indépendant</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
